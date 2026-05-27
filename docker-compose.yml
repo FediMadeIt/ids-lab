@@ -1,0 +1,39 @@
+services:
+  victim:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.victim
+    container_name: victim
+    networks:
+      ids-net:
+        ipv4_address: 172.28.0.2
+
+  attacker:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.attacker
+    container_name: attacker
+    networks:
+      ids-net:
+        ipv4_address: 172.28.0.3
+    stdin_open: true
+    tty: true
+
+  ids:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.ids
+    container_name: ids
+    network_mode: "service:victim"
+    depends_on:
+      - victim
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+networks:
+  ids-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

@@ -1,0 +1,14 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        nmap \
+        hping3 \
+        curl \
+        dnsutils \
+        dsniff \
+        iputils-ping \
+        iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+CMD ["/bin/bash"]

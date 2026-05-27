@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+RUN pip install scapy colorama
+WORKDIR /app
+COPY ids.py .
+COPY detectors.py .
+CMD ["python", "ids.py", "-i", "eth0"]
